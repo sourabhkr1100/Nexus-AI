@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-dark text-gray-200 font-body overflow-x-hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-head tracking-wider;
+    }
+}
+
+.glass {
+    @apply bg-card backdrop-blur-md border border-white/10 rounded-xl;
+}
+
+.neon-border-blue {
+    @apply border-primary shadow-neon-blue;
+}
+
+.neon-border-red {
+    @apply border-secondary shadow-neon-red;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Leaflet Dark Theme */
+.leaflet-container {
+    background: #0b0f1a !important;
+}
+
+.leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+@keyframes pulse-fast {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse-fast {
+    animation: pulse-fast 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

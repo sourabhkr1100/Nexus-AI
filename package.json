@@ -1,0 +1,13 @@
+{
+    "name": "nexus-ai-fullstack",
+    "version": "1.0.0",
+    "description": "NEXUS AI - National Smart Route & Safety Intelligence System",
+    "scripts": {
+        "server": "node server/server.js",
+        "client": "cd client && npm run dev",
+        "dev": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\""
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

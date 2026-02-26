@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI – Intelligent National Security & Route Safety System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>NEXUS <span>AI</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-th-large"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="ai-assistant">
+                    <i class="fas fa-robot"></i> <span>AI Assistant</span>
+                </a>
+                <a href="#" class="nav-item" data-page="surveillance">
+                    <i class="fas fa-video"></i> <span>Smart Surveillance</span>
+                </a>
+                <a href="#" class="nav-item" data-page="route-map">
+                    <i class="fas fa-map-marked-alt"></i> <span>Safe Route Map</span>
+                </a>
+                <a href="#" class="nav-item" data-page="data-upload">
+                    <i class="fas fa-upload"></i> <span>City Data Upload</span>
+                </a>
+                <a href="#" class="nav-item" data-page="risk-simulator">
+                    <i class="fas fa-project-diagram"></i> <span>Future Risk Simulator</span>
+                </a>
+                <a href="#" class="nav-item" data-page="system-scan">
+                    <i class="fas fa-shield-alt"></i> <span>System Scan</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Status: <span class="status-online">Secure</span></p>
+                <div class="pulse-indicator"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>NEXUS AI – Intelligent National Security & Route Safety System</h1>
+                <div class="header-tools">
+                    <div class="time-widget" id="current-time">00:00:00</div>
+                    <div class="alert-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=00f2ff&color=0b0f1a" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Dashboard Page -->
+                <section id="dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-city"></i>
+                            <div class="stat-info">
+                                <h3>Total Cities</h3>
+                                <p class="stat-value">128</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-camera"></i>
+                            <div class="stat-info">
+                                <h3>Active Cameras</h3>
+                                <p class="stat-value">4,892</p>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="stat-info">
+                                <h3>Unsafe Routes</h3>
+                                <p class="stat-value">12</p>
+                            </div>
+                        </div>
+                        <div class="stat-card danger">
+                            <i class="fas fa-radiation"></i>
+                            <div class="stat-info">
+                                <h3>Threat Level</h3>
+                                <p class="stat-value">Low</p>
+                            </div>
+                        </div>
+                        <div class="stat-card success">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-info">
+                                <h3>System Status</h3>
+                                <p class="stat-value">Optimal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container glass">
+                            <h3>AI Activity Monitor</h3>
+                            <div class="activity-pulse">
+                                <!-- Pulsing graph visualization -->
+                                <canvas id="activity-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="data-feed glass">
+                            <h3>Live Security Feed</h3>
+                            <div class="feed-items" id="live-feed">
+                                <div class="feed-entry">Scan initiated in Sector 7...</div>
+                                <div class="feed-entry">Neural path optimization complete.</div>
+                                <div class="feed-entry warning">Anomalous movement detected - Delhi S-4.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Assistant Page -->
+                <section id="ai-assistant" class="page">
+                    <div class="chat-container glass">
+                        <div class="chat-header">
+                            <i class="fas fa-robot"></i>
+                            <span>NEXUS Neural Assistant</span>
+                        </div>
+                        <div class="chat-box" id="chat-box">
+                            <div class="message ai">
+                                <div class="bubble">Greetings Commander. I am NEXUS AI. How can I assist with national
+                                    security today?</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="user-input" placeholder="Enter command or query...">
+                            <button id="mic-btn" title="Voice Input"><i class="fas fa-microphone"></i></button>
+                            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Smart Surveillance Page -->
+                <section id="surveillance" class="page">
+                    <div class="surveillance-header">
+                        <h2>Multi-Grid Surveillance Network</h2>
+                        <span class="monitoring-text"><span class="dot"></span> AI Monitoring Active</span>
+                    </div>
+                    <div class="camera-grid" id="camera-grid">
+                        <!-- Cameras will be generated by JS -->
+                    </div>
+                </section>
+
+                <!-- Safe Route Map Page -->
+                <section id="route-map" class="page">
+                    <div class="map-layout">
+                        <div class="map-controls glass">
+                            <h3>Route Analysis</h3>
+                            <select id="city-selector">
+                                <option value="delhi">Delhi</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="bokaro">Bokaro</option>
+                                <option value="ramgarh">Ramgarh</option>
+                                <option value="chandanpura">Chandanpura</option>
+                            </select>
+                            <div class="legend">
+                                <div class="legend-item"><span class="color-dot green"></span> Safe Route</div>
+                                <div class="legend-item"><span class="color-dot red"></span> Unsafe Zone</div>
+                            </div>
+                            <div id="route-details" class="route-details-panel hidden">
+                                <h4>Route Intelligence</h4>
+                                <div id="route-content"></div>
+                            </div>
+                        </div>
+                        <div id="map" class="leaflet-map"></div>
+                    </div>
+                </section>
+
+                <!-- City Data Upload Page -->
+                <section id="data-upload" class="page">
+                    <div class="glass-form-container">
+                        <h2><i class="fas fa-cloud-upload-alt"></i> City Intelligence Upload</h2>
+                        <form id="upload-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>City Name</label>
+                                    <input type="text" placeholder="e.g. New Delhi" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Safety Data (CSV/JSON)</label>
+                                    <input type="file" accept=".csv, .json">
+                                </div>
+                                <div class="form-group">
+                                    <label>Crime Rate Index (%)</label>
+                                    <input type="range" min="0" max="100" value="20">
+                                </div>
+                                <div class="form-group">
+                                    <label>Traffic Density</label>
+                                    <select>
+                                        <option>Low</option>
+                                        <option>Medium</option>
+                                        <option>High</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Emergency Resources</label>
+                                    <div class="checkbox-group">
+                                        <label><input type="checkbox" checked> Hospitals</label>
+                                        <label><input type="checkbox" checked> Police Hubs</label>
+                                        <label><input type="checkbox"> Fuel Stations</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Initialize Upload</button>
+                        </form>
+                        <div id="upload-status" class="status-msg hidden">Data Uploaded Successfully. Neural Grid
+                            Updated.</div>
+                    </div>
+                </section>
+
+                <!-- Future Risk Simulator Page -->
+                <section id="risk-simulator" class="page">
+                    <div class="simulator-layout">
+                        <div class="sim-panel glass">
+                            <h2>Future Road Risk Prediction</h2>
+                            <div class="sim-controls">
+                                <label>Target City</label>
+                                <select id="sim-city">
+                                    <option>Delhi</option>
+                                    <option>Mumbai</option>
+                                </select>
+                                <label>Prediction Window</label>
+                                <select id="sim-time">
+                                    <option value="1">Next 1 Hour</option>
+                                    <option value="2">Next 2 Hours</option>
+                                    <option value="5">Next 5 Hours</option>
+                                    <option value="12">Next 12 Hours</option>
+                                </select>
+                                <button id="run-sim" class="btn-hazard">RUN AI SIMULATION</button>
+                            </div>
+                            <div id="sim-progress" class="hidden">
+                                <div class="scan-bar"></div>
+                                <p id="sim-status-text">Ready for simulation...</p>
+                            </div>
+                        </div>
+                        <div class="prediction-results glass">
+                            <h3>Prediction Analytics</h3>
+                            <div id="prediction-data" class="hidden">
+                                <div class="confidence-meter">
+                                    <span>Confidence Score:</span>
+                                    <div class="meter-bg">
+                                        <div class="meter-fill" style="width: 94%"></div>
+                                    </div>
+                                    <span class="percent">94%</span>
+                                </div>
+                                <ul class="risk-factors">
+                                    <li><i class="fas fa-cloud"></i> Weather impact expected in 3hrs</li>
+                                    <li><i class="fas fa-car"></i> Peak traffic convergence likely</li>
+                                    <li><i class="fas fa-shield-alt"></i> Low emergency response coverage detected</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Scan Page -->
+                <section id="system-scan" class="page">
+                    <div class="scan-center">
+                        <div class="visual-bars">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="scanner-container">
+                            <div class="scanner-ring"></div>
+                            <div class="scanner-ring-outer"></div>
+                            <div class="scanner-hex"></div>
+                            <button id="start-scan-btn">SCAN NATIONAL SAFETY GRID</button>
+                        </div>
+                        <div id="scan-log" class="scan-log glass hidden">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scan Overlay -->
+    <div id="scan-overlay" class="scan-overlay hidden">
+        <div class="scan-line"></div>
+        <div class="alert-box">
+            <h2>THREAT DETECTION IN PROGRESS</h2>
+            <p>Scanning all regional sectors...</p>
+            <div class="threat-counter">THREATS DETECTED: <span id="threat-count">0</span></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
